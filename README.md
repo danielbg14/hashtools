@@ -21,7 +21,12 @@ These are tools for working with hashing (checking and encrypting). They are bui
   cd hashtools
 ```
 
-3. Usage:
+3. Install the required dependencies:
+```bash
+  pip install -r requirements.txt
+```
+
+4. Usage:
   Choose one of the following python files (```hash_check.py``` / ```hash_gen.py```)
 ```bash
   python3 hash_check.py
