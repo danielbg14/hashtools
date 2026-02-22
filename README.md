@@ -1,79 +1,97 @@
 # Hash Tools
 
-These are tools for working with hashing (checking and encrypting). They are built in the programming language "Python" and it's vibe coded with ChatGPT!
+A set of tools for working with hashes: checking and generating them. Built in **Python** with a little help from ChatGPT!
 
 ---
 
 ## Features
-- Check if a hash matches common algorithms (Base64, Hex, MD5, SHA-1, SHA-256, Bcrypt)
-- Generate hashes for any string
-- Simple command-line interface
 
-### Installation
+* Detect if a hash matches common formats: Base64, Hex, MD5, SHA-1, SHA-256, Bcrypt
+* Generate hashes from any string
+* Command-line interface
+
+---
+
+## Installation
 
 1. Clone the repository:
+
 ```bash
-  git clone https://github.com/danielbg14/hashtools.git
+git clone https://github.com/danielbg14/hashtools.git
 ```
 
-2. Navigate to the project directory:
+2. Navigate into the project directory:
+
 ```bash
-  cd hashtools
+cd hashtools
 ```
 
-3. Install the required dependencies:
-```bash
-  pip install -r requirements.txt
-```
+3. Install required dependencies:
 
-4. Usage:
-  Choose one of the following python files (```hash_check.py``` / ```hash_gen.py```)
 ```bash
-  python3 hash_check.py
-  ---
-  python3 hash_gen.py
+pip install -r requirements.txt
 ```
 
 ---
 
-### Example of usage
-1. Hash Checker:
-```bash
-  $ python3 hash_check.py
-  Input the hash: ...
+## Usage
 
-  Checking...
-  
-  The hash you input is: ...
-  
-  The hash is:
-  Base64: No
-  Hex: No
-  MD5: No
-  SHA-1: No
-  SHA-256: No
-  Bcrypt: No
-  
-  Notes:
-  - ...
-```
-2. Hash Generator (Encryptor):
+### 1️⃣ Hash Checker
+
+Run the script to check the type of a hash:
+
 ```bash
-  $ python3 hash_gen.py
-  Enter your string: Example
-  
-  Results:
-  Algorithm: Base64     | Result: RXhhbXBsZQ==
-  Algorithm: Hex        | Result: 4578616d706c65
-  Algorithm: MD5        | Result: 0a52730597fb4ffa01fc117d9e71e3a9
-  Algorithm: SHA-1      | Result: 0f01ed56a1e32a05e5ef96e4d779f34784af9a96
-  Algorithm: SHA-256    | Result: d029f87e3d80f8fd9b1be67c7426b4cc1ff47b4a9d0a8461c826a59d8c5eb6cd
-  Algorithm: BCrypt     | Result: $2b$12$a4/TCXejJDru5Os5y30GL.J.OtuAnUeEH0OPl95z2ck7Ue.hNrJRu
-  Algorithm: ROT13      | Result: Rknzcyr
+python3 hash_check.py
 ```
+
+**Example interaction:**
+
+```
+Input the hash: 5f4dcc3b5aa765d61d8327deb882cf99
+
+Checking...
+
+The hash you input is: One-way (format-match)
+
+The hash is:
+Base64: No
+Hex: No
+MD5: Yes
+SHA-1: No
+SHA-256: No
+Bcrypt: No
+
+Notes:
+- Detected a common one-way hash format. This script does NOT attempt to crack hashes.
+```
+
+### 2️⃣ Hash Generator
+
+Run the script to generate hashes/encodings from a string:
+
+```bash
+python3 hash_gen.py
+```
+
+**Example interaction:**
+
+```
+Enter your string: Example
+
+Results:
+Algorithm: Base64     | Result: RXhhbXBsZQ==
+Algorithm: Hex        | Result: 4578616d706c65
+Algorithm: MD5        | Result: 1a79a4d60de6718e8e5b326e338ae533
+Algorithm: SHA-1      | Result: 847310e7e48e81b1cf61e69d16d9d42c823f40b7
+Algorithm: SHA-256    | Result: 50d8582aabf88f3be39f3b9b9b0e1f27312e4ff2d9324d4c6d6f6dfd6c8e1b6e
+Algorithm: Bcrypt     | Result: $2b$12$... (varies each run)
+Algorithm: ROT13      | Result: Rknzcyr
+```
+
+> ⚠️ Note: Bcrypt hashes include a random salt, so the result will change every time.
 
 ---
 
 ## License
 
-This project is licensed under the MIT License — see the <a href="https://github.com/danielbg14/hashtools/blob/main/LICENSE">LICENSE</a> file for details.
+This project is licensed under the MIT License — see the [LICENSE](https://github.com/danielbg14/hashtools/blob/main/LICENSE) file for details.
